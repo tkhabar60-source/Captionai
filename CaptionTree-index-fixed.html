@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="CaptionTree — multilingual AI subtitles and caption design studio.">
+<title>CaptionTree — Your Video. Your Language. Your Captions.</title>
+<style>
+:root{--bg:#0b1020;--panel:#141e36;--panel2:#1b2847;--line:#2a3858;--txt:#f4f6ff;--muted:#aab5ce;--a:#8b7cff;--b:#35d6c2;--pink:#f47db5}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 5% 5%,#28204e,transparent 38%),var(--bg);color:var(--txt);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
+.nav{position:sticky;top:0;z-index:10;background:#0b1020ed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.navin{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}.logo{font-size:24px;font-weight:900;letter-spacing:-.8px}.logo span{color:var(--b)}.links{display:flex;gap:19px;color:var(--muted);font-size:14px}.links a:hover{color:white}
+.btn,button{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:12px;padding:12px 18px;background:linear-gradient(100deg,var(--a),#659bff);color:white;font-weight:800;cursor:pointer}.btn.secondary,button.secondary{background:var(--panel2);border:1px solid var(--line)}button:disabled{opacity:.55;cursor:wait}
+.hero{padding:72px 0 45px;display:grid;grid-template-columns:1.08fr .92fr;gap:34px;align-items:center}.eyebrow{display:inline-block;color:var(--b);background:#35d6c21a;border:1px solid #35d6c244;padding:6px 11px;border-radius:30px;font-size:12px;font-weight:850;letter-spacing:.6px}.hero h1{font-size:clamp(39px,6vw,65px);line-height:1.04;letter-spacing:-2.5px;margin:18px 0}.grad{background:linear-gradient(90deg,#a99cff,#48e3d0);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p,.lead{color:var(--muted);font-size:17px;max-width:720px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.mock{background:linear-gradient(145deg,#1c2745,#10172b);border:1px solid #354263;border-radius:23px;padding:17px;box-shadow:0 25px 80px #0007}.mocktop{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-bottom:13px}.preview{height:210px;border-radius:15px;background:linear-gradient(135deg,#544b9c,#263b65 55%,#163d4b);display:grid;place-items:center;position:relative}.play{font-size:35px}.subcap{position:absolute;bottom:20px;background:#090d1ddd;border:1px solid #ffffff33;padding:8px 13px;border-radius:8px;font-weight:900}.pills{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.pill{background:#263452;color:#cbd5ee;padding:6px 10px;border-radius:9px;font-size:11px}
+.section{padding:55px 0}.section h2{font-size:clamp(28px,4vw,42px);letter-spacing:-1.2px;margin:0 0 9px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card{background:linear-gradient(150deg,#151f38,#10172a);border:1px solid var(--line);border-radius:18px;padding:21px;margin:15px 0}.card h3{margin:8px 0 5px}.card p{color:var(--muted);font-size:14px;margin:0}.ico{font-size:25px}
+.step{padding:12px 0 12px 54px;position:relative;min-height:62px;border-bottom:1px solid var(--line)}.step:last-child{border:0}.step:before{content:attr(data-n);position:absolute;left:0;top:12px;width:38px;height:38px;border-radius:12px;background:#8b7cff24;color:#c2b8ff;display:grid;place-items:center;font-weight:900}
+.templates{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.template{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel)}.sample{height:105px;display:grid;place-items:center;text-align:center;font-weight:900;font-size:19px;padding:8px;text-shadow:2px 3px 3px #000}.v1{background:linear-gradient(135deg,#e4a600,#9d2d21)}.v2{background:linear-gradient(135deg,#18213d,#473d83);color:#b7f6ff}.v3{background:linear-gradient(135deg,#f2a7c8,#7355a9)}.v4{background:linear-gradient(135deg,#102f37,#10121e);color:#7fffe3}.template small{display:block;padding:9px;color:var(--muted)}
+.pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.price{font-size:31px;font-weight:900;margin:7px 0}.price small{font-size:13px;color:var(--muted);font-weight:500}.list{padding-left:18px;color:var(--muted);font-size:14px}.featured{border-color:var(--a)}.field{display:grid;gap:7px;margin:13px 0}label{font-weight:750}select,input[type=file],textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#0d1528;color:var(--txt)}.row{display:flex;gap:12px;flex-wrap:wrap}.row>*{flex:1;min-width:180px}.uploadbox{border:1px dashed #63739a;background:#131d34;border-radius:16px;padding:20px}.status{min-height:24px;color:var(--b);margin-top:10px;white-space:pre-wrap}.hint{font-size:13px;color:var(--muted)}textarea{min-height:170px;line-height:1.6}.segment{padding:10px 0;border-bottom:1px solid var(--line)}.segment small{color:var(--b)}.hidden{display:none}.warn{color:#ffd28b}.faq details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 17px;margin:9px 0}.faq summary{font-weight:750;cursor:pointer}.faq p{color:var(--muted);font-size:14px}.footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13px}.footin{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:800px){.links{display:none}.hero{grid-template-columns:1fr;padding-top:45px}.grid{grid-template-columns:1fr 1fr}.pricing{grid-template-columns:1fr}.mock{max-width:560px}.templates{grid-template-columns:1fr 1fr}}
+@media(max-width:450px){.grid{grid-template-columns:1fr}.hero h1{letter-spacing:-1.4px}.sample{height:90px;font-size:16px}.card{padding:17px}}
+</style></head>
+<body>
+<nav class="nav"><div class="wrap navin"><a class="logo" href="#">Caption<span>Tree</span> ✦</a><div class="links"><a href="#features">Features</a><a href="#how">How to use</a><a href="#studio">Designs</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div><a class="btn" href="#workspace">Try it</a></div></nav>
+<header class="wrap hero"><div><span class="eyebrow">MADE FOR VIDEO CREATORS</span><h1>Your Video.<br><span class="grad">Your Language.</span><br>Your Captions.</h1><p>Turn spoken words into editable subtitles. Start with Hindi, English and Hinglish, then style your captions for Reels, Shorts, vlogs, podcasts and more.</p><div class="actions"><a class="btn" href="#workspace">Start creating →</a><a class="btn secondary" href="#how">See how it works</a></div><p class="hint">First test version: short videos up to 60 seconds.</p></div><div class="mock"><div class="mocktop"><b>CAPTIONTREE STUDIO</b><span>Preview</span></div><div class="preview"><span class="play">▶</span><span class="subcap">YEH HAI MERA INDIA! ✨</span></div><div class="pills"><span class="pill">Hinglish</span><span class="pill">Viral Pop</span><span class="pill">Word highlight</span></div></div></header>
+<main>
+<section class="section wrap" id="workspace"><h2>CaptionTree Studio</h2><p class="lead">Upload a short video and generate an editable transcript. This first working test creates transcript text and downloadable subtitle files; it does not yet burn subtitles into an MP4.</p>
+<div class="card"><h3>1. Upload your video</h3><div class="uploadbox"><div class="field"><label for="video">Choose video (MOV or MP4 · up to 60 seconds)</label><input id="video" type="file" accept="video/*"><div id="fileInfo" class="hint">MOV and MP4 supported. Audio is extracted in your browser before transcription.</div></div>
+<div class="row"><div class="field"><label for="language">Subtitle language</label><select id="language"><option value="auto">Auto-detect speech</option><option value="hi">Hindi (Devanagari)</option><option value="en">English</option><option value="hinglish">Hinglish (Roman Hindi + English)</option></select></div><div class="field"><label for="mode">Transcription style</label><select id="mode"><option value="verbatim">Verbatim</option><option value="clean">Clean punctuation</option></select></div></div><button id="generate">Generate subtitles</button><div id="status" class="status" role="status" aria-live="polite"></div><p class="hint warn">Test version. API availability, browser codec support, file-size limits and usage charges may apply. Avoid private or sensitive recordings.</p></div></div>
+<div class="card hidden" id="resultCard"><h3>2. Review and edit your transcript</h3><p class="hint">Timings are AI-estimated and should be checked before publishing.</p><div id="segments"></div><label for="transcript">Editable transcript</label><textarea id="transcript"></textarea><div class="row" style="margin-top:12px"><button id="downloadSrt">Download SRT</button><button class="secondary" id="downloadTxt">Download TXT</button></div></div>
+</section>
+<section class="section wrap" id="features"><h2>Everything your captions need</h2><p class="lead">The product roadmap for creators, beginners and professional editors.</p><div class="grid">
+<div class="card"><div class="ico">🎙️</div><h3>AI transcription</h3><p>Convert speech into text with subtitle segments. Short-video test is included.</p></div>
+<div class="card"><div class="ico">🌍</div><h3>Multilingual captions</h3><p>Hindi, English and Hinglish first; additional languages planned.</p></div>
+<div class="card"><div class="ico">🎨</div><h3>Design Studio</h3><p>Planned controls for fonts, colours, gradients, outlines, shadows and positions.</p></div>
+<div class="card"><div class="ico">⚡</div><h3>Animated captions</h3><p>Planned pop, fade, bounce, typewriter and karaoke effects.</p></div>
+<div class="card"><div class="ico">🧩</div><h3>Simple & Pro modes</h3><p>Quick presets for beginners and detailed editing controls for advanced creators.</p></div>
+<div class="card"><div class="ico">📦</div><h3>Flexible exports</h3><p>SRT and TXT export in this test; VTT, ASS and subtitled MP4 planned.</p></div>
+</div></section>
+<section class="section wrap" id="how"><h2>How to use CaptionTree</h2><p class="lead">The intended creator workflow.</p><div class="card">
+<div class="step" data-n="1"><b>Upload your video</b><div class="hint">Choose a short video from your device.</div></div>
+<div class="step" data-n="2"><b>Choose language</b><div class="hint">Select Hindi, English, Hinglish or automatic detection.</div></div>
+<div class="step" data-n="3"><b>Generate subtitles</b><div class="hint">The AI creates transcript segments with approximate timings.</div></div>
+<div class="step" data-n="4"><b>Review and edit</b><div class="hint">Correct words in the transcript before exporting.</div></div>
+<div class="step" data-n="5"><b>Download your file</b><div class="hint">Download SRT or TXT in this first test version.</div></div>
+</div></section>
+<section class="section wrap" id="studio"><h2>Caption Design Studio</h2><p class="lead">Target: 100+ reusable templates. These are starter design concepts, not a complete working template library yet.</p><div class="templates">
+<div class="template"><div class="sample v1">THAT'S<br>AMAZING!</div><small>Viral Pop · Social</small></div><div class="template"><div class="sample v2">LEVEL UP<br>🎮</div><small>Neon Gamer · Gaming</small></div><div class="template"><div class="sample v3">little moments<br>big memories</div><small>Soft Aesthetic · Vlog</small></div><div class="template"><div class="sample v4">ONE WORD<br>AT A TIME</div><small>Karaoke Glow · Music</small></div>
+</div></section>
+<section class="section wrap" id="pricing"><h2>Plans for every creator</h2><p class="lead">Draft pricing for planning only. Final limits and prices will depend on processing and storage costs.</p><div class="pricing">
+<div class="card"><h3>Free</h3><div class="price">₹0</div><p class="hint">Try the essentials.</p><ul class="list"><li>Limited processing minutes</li><li>Basic subtitle tools</li><li>SRT/TXT export</li></ul></div>
+<div class="card featured"><span class="eyebrow">PROPOSED</span><h3>Creator Pro</h3><div class="price">₹199 <small>/ month</small></div><p class="hint">For regular creators.</p><ul class="list"><li>Higher monthly minutes</li><li>Premium templates</li><li>Translation and advanced styling planned</li></ul></div>
+<div class="card"><h3>Studio</h3><div class="price">₹499 <small>/ month</small></div><p class="hint">For editors and teams.</p><ul class="list"><li>Higher usage allowance</li><li>Professional controls planned</li><li>Team features planned</li></ul></div>
+</div></section>
+<section class="section wrap faq" id="faq"><h2>Frequently asked questions</h2>
+<details><summary>Does CaptionTree transcribe video now?</summary><p>The first test includes a transcription backend. It must be deployed with the API route and tested with your API key before we can confirm it works on your videos.</p></details>
+<details><summary>Does Hinglish work?</summary><p>Hinglish output is prompt-guided Roman Hindi mixed with English. We will test and improve its accuracy with real recordings.</p></details>
+<details><summary>Are 100+ templates ready?</summary><p>No. The target is 100+ designs. The first four concepts are visual previews; the full design editor will be built later.</p></details>
+<details><summary>Can I update the website later?</summary><p>Yes. The code can be updated in GitHub and redeployed through Vercel. We will keep the API key in Vercel Environment Variables.</p></details>
+<details><summary>Are these prices final?</summary><p>No. They are draft planning prices and may change after real processing costs are measured.</p></details>
+</section></main>
+<footer class="footer"><div class="wrap footin"><span><b>CaptionTree</b> © 2026 · Your Video. Your Language. Your Captions.</span><span>Planned features are labelled honestly.</span></div></footer>
+<script type="module">
+import { FFmpeg } from "https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/esm/index.js";
+import { toBlobURL } from "https://cdn.jsdelivr.net/npm/@ffmpeg/util@0.12.2/dist/esm/index.js";
+
+const videoInput=document.getElementById('video'),statusEl=document.getElementById('status'),generateBtn=document.getElementById('generate');let currentSegments=[];
+videoInput.addEventListener('change',()=>{const f=videoInput.files[0];document.getElementById('fileInfo').textContent=f?`Selected: ${f.name} · ${(f.size/1048576).toFixed(1)} MB`:'MOV and MP4 supported. Audio is extracted in your browser before transcription.';});
+let ffmpegInstance=null;
+async function getFFmpeg(){
+  if(ffmpegInstance)return ffmpegInstance;
+  statusEl.textContent='Loading video audio processor (first use may take a little time)…';
+  const ffmpeg=new FFmpeg();
+  ffmpeg.on('log',({message})=>console.log('[CaptionTree FFmpeg]',message));
+  const coreBase='https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/umd';
+  await ffmpeg.load({
+    coreURL:await toBlobURL(`${coreBase}/ffmpeg-core.js`,'text/javascript'),
+    wasmURL:await toBlobURL(`${coreBase}/ffmpeg-core.wasm`,'application/wasm')
+  });
+  ffmpegInstance=ffmpeg;
+  return ffmpeg;
+}
+async function extract(file){
+  const ffmpeg=await getFFmpeg();
+  const ext=(file.name.split('.').pop()||'mp4').toLowerCase().replace(/[^a-z0-9]/g,'');
+  const inputName=`input.${['mov','mp4','m4v','webm','mkv'].includes(ext)?ext:'mp4'}`;
+  await ffmpeg.writeFile(inputName,new Uint8Array(await file.arrayBuffer()));
+  statusEl.textContent='Extracting audio from your video…';
+  const code=await ffmpeg.exec(['-i',inputName,'-vn','-ac','1','-ar','16000','-t','60','-c:a','pcm_s16le','audio.wav']);
+  if(code!==0)throw Error('Could not extract audio. Please try a standard MP4 or MOV video with an audio track.');
+  const audio=await ffmpeg.readFile('audio.wav');
+  await ffmpeg.deleteFile(inputName).catch(()=>{});
+  await ffmpeg.deleteFile('audio.wav').catch(()=>{});
+  if(!audio||!audio.length)throw Error('No audio track was found in this video.');
+  return new Blob([audio],{type:'audio/wav'});
+}
+const b64=blob=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(blob);});
+const time=n=>{let ms=Math.max(0,Math.round(n*1000)),h=Math.floor(ms/3600000),m=Math.floor(ms%3600000/60000),s=Math.floor(ms%60000/1000),x=ms%1000;return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')},${String(x).padStart(3,'0')}`;};
+function show(d){currentSegments=Array.isArray(d.segments)?d.segments:[];document.getElementById('transcript').value=d.transcript||currentSegments.map(s=>s.text).join(' ');document.getElementById('segments').innerHTML=currentSegments.map(s=>`<div class="segment"><small>${time(s.start)} → ${time(s.end)}</small><div>${String(s.text).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}</div></div>`).join('');document.getElementById('resultCard').classList.remove('hidden');}
+generateBtn.onclick=async()=>{const f=videoInput.files[0];if(!f){statusEl.textContent='Please choose a video first.';return;}if(!f.type.startsWith('video/')&&!/\.(mov|mp4|m4v|webm|mkv)$/i.test(f.name)){statusEl.textContent='Please choose a MOV or MP4 video.';return;}if(f.size>150*1024*1024){statusEl.textContent='Please choose a video smaller than 150 MB for this phone-based test.';return;}generateBtn.disabled=true;try{statusEl.textContent='Preparing video processor…';const wav=await extract(f);if(wav.size>3000000)throw Error('Audio is too large for this test. Please try a shorter video.');statusEl.textContent='Preparing audio…';const audioBase64=await b64(wav);statusEl.textContent='AI is transcribing your video…';const r=await fetch('/api/transcribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({audioBase64,language:document.getElementById('language').value,mode:document.getElementById('mode').value})});const d=await r.json();if(!r.ok)throw Error(d.error||'Transcription failed.');show(d);statusEl.textContent='Transcription complete. Review the transcript and estimated timings.';document.getElementById('resultCard').scrollIntoView({behavior:'smooth'});}catch(e){statusEl.textContent='Could not transcribe: '+e.message;}finally{generateBtn.disabled=false;}};
+document.getElementById('downloadSrt').onclick=()=>{const lines=currentSegments.map((s,i)=>`${i+1}\n${time(s.start)} --> ${time(s.end)}\n${s.text}`).join('\n\n');if(!lines){alert('No timed segments available.');return;}const a=document.createElement('a'),u=URL.createObjectURL(new Blob([lines+'\n'],{type:'text/plain;charset=utf-8'}));a.href=u;a.download='captiontree-subtitles.srt';a.click();URL.revokeObjectURL(u);};
+document.getElementById('downloadTxt').onclick=()=>{const a=document.createElement('a'),u=URL.createObjectURL(new Blob([document.getElementById('transcript').value],{type:'text/plain;charset=utf-8'}));a.href=u;a.download='captiontree-transcript.txt';a.click();URL.revokeObjectURL(u);};
+</script></body></html>
