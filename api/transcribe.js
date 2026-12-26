@@ -18,7 +18,7 @@ export default async function handler(req, res) {
 Return ONLY valid JSON, no markdown, with this schema:
 {"transcript":"full transcript","segments":[{"start":0.0,"end":2.4,"text":"spoken words"}]}
 Split into short subtitle-sized segments, usually 2-7 seconds. start and end are approximate seconds from the beginning, increasing and non-overlapping. Do not invent speech. Mark unclear speech as [unclear].`;
-    const upstream = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`, {
+    const upstream = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent:generateContent?key=${encodeURIComponent(key)}`, {
       method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ contents: [{ parts: [{ text: prompt }, { inline_data: { mime_type: "audio/wav", data: audioBase64 } }] }], generationConfig: { temperature: 0.1, responseMimeType: "application/json" } })
     });
