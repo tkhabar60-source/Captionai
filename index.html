@@ -1,177 +1,60 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CaptionAI - Smart Caption Generator</title>
+<meta name="description" content="CaptionTree helps creators plan, generate and style multilingual video subtitles.">
+<title>CaptionTree — Your Video. Your Language. Your Captions.</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#f6f7fb;color:#202033;font-family:Arial,sans-serif}
-header{background:#fff;padding:20px;text-align:center;border-bottom:1px solid #eee}
-.logo{font-size:27px;font-weight:800;color:#6555df}
-header p{color:#777;font-size:14px}
-main{max-width:650px;margin:25px auto;padding:15px}
-.card{background:white;padding:22px;border-radius:18px;box-shadow:0 5px 25px #2020330c}
-h2{margin-top:0}
-.tabs{display:flex;gap:8px;margin-bottom:20px}
-button,.tab{border:0;border-radius:10px;padding:12px;cursor:pointer;font-weight:600}
-.tab{background:#eee;flex:1}
-.tab.active{background:#6555df;color:white}
-textarea,select,input{width:100%;padding:13px;border:1px solid #ddd;border-radius:10px;font-size:15px;margin:8px 0 16px}
-textarea{height:110px;resize:vertical}
-label{font-weight:600;font-size:14px}
-.upload{display:block;border:2px dashed #aaa;border-radius:12px;padding:25px;text-align:center;margin:12px 0;color:#666}
-.upload input{display:none}
-#preview{max-width:100%;max-height:260px;display:block;margin:12px auto;border-radius:12px}
-.primary{background:#6555df;color:white;width:100%;font-size:16px;padding:15px}
-.secondary{background:#eee;color:#333}
-#result{margin-top:20px;padding:15px;background:#f5f3ff;border-radius:12px;display:none;white-space:pre-wrap;line-height:1.6}
-.small{color:#777;font-size:12px}
-footer{text-align:center;padding:25px;color:#888;font-size:12px}
+:root{--bg:#0b1020;--panel:#121a30;--panel2:#18223b;--text:#f5f7ff;--muted:#aab4cc;--line:#283452;--brand:#8b7cff;--brand2:#35d6c2;--pink:#f47db5}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#22204a 0,transparent 34%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;line-height:1.55}
+a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}.nav{position:sticky;top:0;z-index:10;background:#0b1020eF;backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}.navin{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 0}.brand{font-size:23px;font-weight:850;letter-spacing:-.8px}.brand b{color:var(--brand2)}.links{display:flex;gap:22px;color:var(--muted);font-size:14px}.links a:hover{color:white}.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:12px;padding:12px 18px;background:linear-gradient(100deg,var(--brand),#6c9cff);color:white;font-weight:750;cursor:pointer}.btn.secondary{background:var(--panel2);border:1px solid var(--line)}.hero{padding:78px 0 52px;display:grid;grid-template-columns:1.1fr .9fr;gap:38px;align-items:center}.eyebrow{display:inline-block;color:var(--brand2);background:#35d6c21a;border:1px solid #35d6c244;padding:6px 11px;border-radius:30px;font-size:12px;font-weight:800;letter-spacing:.6px}.hero h1{font-size:clamp(40px,6vw,66px);line-height:1.04;letter-spacing:-2.7px;margin:18px 0}.grad{background:linear-gradient(90deg,#a99cff,#48e3d0);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{font-size:18px;color:var(--muted);max-width:620px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.note{font-size:12px;color:#8491ad;margin-top:14px}.mock{background:linear-gradient(145deg,#1c2745,#10172b);border:1px solid #354263;border-radius:24px;padding:18px;box-shadow:0 25px 80px #0007;transform:rotate(1deg)}.mocktop{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-bottom:14px}.video{height:220px;border-radius:16px;background:linear-gradient(135deg,#544b9c,#263b65 55%,#163d4b);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}.video:before{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:#f47db555;filter:blur(2px);right:10%;top:-45px}.play{font-size:34px;z-index:1}.subcap{position:absolute;bottom:22px;background:#090d1ddd;border:1px solid #ffffff33;padding:8px 13px;border-radius:8px;font-weight:850;font-size:17px}.mockbar{display:flex;gap:8px;margin-top:14px}.pill{background:#263452;color:#cbd5ee;padding:7px 10px;border-radius:9px;font-size:11px}.section{padding:64px 0}.section h2{font-size:clamp(28px,4vw,42px);letter-spacing:-1.3px;margin:0 0 10px}.lead{color:var(--muted);max-width:700px;margin:0 0 28px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:linear-gradient(150deg,#151f38,#10172a);border:1px solid var(--line);border-radius:18px;padding:21px}.ico{font-size:25px}.card h3{margin:10px 0 5px}.card p{color:var(--muted);font-size:14px;margin:0}.steps{counter-reset:step}.step{position:relative;padding-left:58px;min-height:66px;margin:20px 0}.step:before{counter-increment:step;content:counter(step);position:absolute;left:0;top:0;width:40px;height:40px;border-radius:13px;background:#8b7cff24;color:#b6aaff;display:grid;place-items:center;font-weight:900}.templates{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.template{border:1px solid var(--line);border-radius:15px;overflow:hidden;background:var(--panel)}.sample{height:112px;display:grid;place-items:center;text-align:center;font-weight:900;font-size:20px;padding:10px;text-shadow:2px 3px 3px #000}.sample.v1{background:linear-gradient(135deg,#e4a600,#9d2d21);color:#fff}.sample.v2{background:linear-gradient(135deg,#18213d,#473d83);color:#b7f6ff}.sample.v3{background:linear-gradient(135deg,#f2a7c8,#7355a9);color:white}.sample.v4{background:linear-gradient(135deg,#102f37,#10121e);color:#7fffe3}.template small{display:block;padding:10px;color:var(--muted)}.pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.price{font-size:32px;font-weight:900;margin:8px 0}.price small{font-size:13px;color:var(--muted);font-weight:500}.list{padding-left:18px;color:var(--muted);font-size:14px}.featured{border-color:#8b7cff;box-shadow:0 0 0 1px #8b7cff44}.faq details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px 18px;margin:10px 0}.faq summary{font-weight:750;cursor:pointer}.faq p{color:var(--muted);font-size:14px}.uploadbox{border:1px dashed #63739a;background:#131d34;border-radius:18px;padding:25px;text-align:center}.uploadbox input{max-width:100%;margin:14px 0;color:var(--muted)}.status{color:var(--brand2);font-size:13px;min-height:22px}.footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:13px}.footin{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+@media(max-width:800px){.links{display:none}.hero{grid-template-columns:1fr;padding-top:48px}.grid{grid-template-columns:1fr 1fr}.templates{grid-template-columns:1fr 1fr}.pricing{grid-template-columns:1fr}.mock{transform:none}}
+@media(max-width:440px){.grid{grid-template-columns:1fr}.hero h1{letter-spacing:-1.5px}.sample{height:95px;font-size:17px}}
 </style>
 </head>
 <body>
-<header>
- <div class="logo">CaptionAI ✨</div>
- <p>Your content. Your language. Your style.</p>
+<nav class="nav"><div class="wrap navin"><a class="brand" href="#">Caption<b>Tree</b> ✦</a><div class="links"><a href="#features">Features</a><a href="#how">How to use</a><a href="#designs">Templates</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div><a class="btn" href="#try">Try it</a></div></nav>
+<header class="wrap hero">
+ <div><span class="eyebrow">MADE FOR VIDEO CREATORS</span><h1>Your Video.<br><span class="grad">Your Language.</span><br>Your Captions.</h1><p>Turn spoken words into editable subtitles. Translate them, style them your way, and prepare captions for Reels, Shorts, vlogs, podcasts and more.</p><div class="actions"><a class="btn" href="#try">Start creating →</a><a class="btn secondary" href="#how">See how it works</a></div><div class="note">Planned support for Hindi, English, Hinglish and more languages.</div></div>
+ <div class="mock"><div class="mocktop"><b>CAPTIONTREE STUDIO</b><span>Preview concept</span></div><div class="video"><div class="play">▶</div><div class="subcap">YEH HAI MERA INDIA! ✨</div></div><div class="mockbar"><span class="pill">Hinglish</span><span class="pill">Viral Pop</span><span class="pill">Word highlight</span></div></div>
 </header>
 <main>
-<div class="card">
- <h2>Create your caption 🚀</h2>
- <p class="small">Generate captions for all your social media platforms.</p>
-
- <div class="tabs">
-  <button class="tab active" onclick="setMode('text',this)">Text</button>
-  <button class="tab" onclick="setMode('image',this)">Image</button>
-  <button class="tab" onclick="setMode('video',this)">Video</button>
- </div>
-
- <section id="textMode">
-  <label>Describe your content</label>
-  <textarea id="description" placeholder="Example: Travelling with friends in the mountains..."></textarea>
- </section>
-
- <section id="imageMode" hidden>
-  <label>Upload your image</label>
-  <label class="upload">📸 Choose Image
-   <input type="file" id="imageFile" accept="image/*">
-  </label>
- </section>
-
- <section id="videoMode" hidden>
-  <label>Upload your video (maximum 60 seconds)</label>
-  <label class="upload">🎬 Choose Video
-   <input type="file" id="videoFile" accept="video/mp4,video/webm,video/quicktime">
-  </label>
-  <p class="small">MP4, WebM or MOV. Video must be 60 seconds or shorter.</p>
- </section>
-
- <div id="filePreview"></div>
-
- <label>Caption language</label>
- <select id="language">
-  <option>Hinglish</option>
-  <option>Hindi</option>
-  <option>English</option>
-  <option>Bengali</option>
-  <option>Tamil</option>
-  <option>Telugu</option>
-  <option>Marathi</option>
-  <option>Gujarati</option>
-  <option>Punjabi</option>
-  <option>Urdu</option>
-  <option>French</option>
-  <option>Spanish</option>
-  <option>German</option>
-  <option>Arabic</option>
-  <option>Japanese</option>
- </select>
-
- <label>Social media platform</label>
- <select id="platform">
-  <option>Instagram</option>
-  <option>Facebook</option>
-  <option>YouTube</option>
-  <option>YouTube Shorts</option>
-  <option>TikTok</option>
-  <option>All platforms</option>
- </select>
-
- <label>Caption style</label>
- <select id="style">
-  <option>Viral and engaging</option>
-  <option>Funny</option>
-  <option>Emotional</option>
-  <option>Attitude</option>
-  <option>Professional</option>
-  <option>Simple and classy</option>
-  <option>Motivational</option>
- </select>
-
- <button class="primary" onclick="generate()">✨ Generate Captions</button>
- <div id="result"></div>
-</div>
+<section class="section wrap" id="try"><h2>Start with your video</h2><p class="lead">This is the planned creator workspace. Video processing will be connected in the next development stage.</p><div class="uploadbox"><h3>Upload a video to get started</h3><p class="lead" style="margin:0 auto">Choose a video from your device. This starter page only previews the selected file; it does not yet transcribe audio.</p><input id="videoFile" type="file" accept="video/*"><div class="status" id="uploadStatus" aria-live="polite">No video selected.</div></div></section>
+<section class="section wrap" id="features"><h2>Everything your captions need</h2><p class="lead">A focused toolkit for creators, with simple controls for beginners and advanced options for editors.</p><div class="grid">
+<div class="card"><div class="ico">🎙️</div><h3>AI transcription</h3><p>Convert spoken audio into text with timestamps. Planned core feature.</p></div>
+<div class="card"><div class="ico">🌍</div><h3>Multilingual captions</h3><p>Choose original subtitles or translate into Hindi, English, Hinglish and other languages.</p></div>
+<div class="card"><div class="ico">🎨</div><h3>Design Studio</h3><p>Customize fonts, colours, gradients, outlines, shadows, highlights and positions.</p></div>
+<div class="card"><div class="ico">⚡</div><h3>Animated captions</h3><p>Explore pop, fade, bounce, typewriter and word-by-word karaoke effects.</p></div>
+<div class="card"><div class="ico">🧩</div><h3>Simple & Pro modes</h3><p>Quick presets for beginners and detailed timing controls for advanced editors.</p></div>
+<div class="card"><div class="ico">📦</div><h3>Flexible exports</h3><p>Planned downloads: MP4 with burned-in subtitles, SRT, VTT, ASS and TXT.</p></div>
+</div></section>
+<section class="section wrap" id="how"><h2>How to use CaptionTree</h2><p class="lead">A simple five-step workflow. The steps below describe the intended product experience.</p>
+<div class="card"><div class="step"><b>Upload your video</b><div class="lead">Choose a video from your phone or computer.</div></div><div class="step"><b>Choose languages</b><div class="lead">Select the spoken language or automatic detection, then choose a subtitle language.</div></div><div class="step"><b>Generate subtitles</b><div class="lead">CaptionTree will transcribe speech and align text with timestamps.</div></div><div class="step"><b>Edit and style</b><div class="lead">Correct words, adjust timing and choose a template or customize your own design.</div></div><div class="step"><b>Export your work</b><div class="lead">Download a subtitled video or a subtitle file in your preferred format.</div></div></div>
+</section>
+<section class="section wrap" id="designs"><h2>Caption Design Studio</h2><p class="lead">Our target is 100+ reusable templates across different creator styles. These are initial visual concepts, not a finished template library yet.</p><div class="templates">
+<div class="template"><div class="sample v1">THAT'S<br>AMAZING!</div><small>Viral Pop · Social</small></div>
+<div class="template"><div class="sample v2">LEVEL UP<br>🎮</div><small>Neon Gamer · Gaming</small></div>
+<div class="template"><div class="sample v3">little moments<br>big memories</div><small>Soft Aesthetic · Vlog</small></div>
+<div class="template"><div class="sample v4">ONE WORD<br>AT A TIME</div><small>Karaoke Glow · Music</small></div>
+</div></section>
+<section class="section wrap" id="pricing"><h2>Simple plans for every creator</h2><p class="lead">Proposed launch pricing only. Final limits and prices will be set after measuring real processing costs.</p><div class="pricing">
+<div class="card"><h3>Free</h3><div class="price">₹0</div><p class="lead">Try the essential workflow.</p><ul class="list"><li>Limited processing minutes</li><li>Basic subtitle styles</li><li>Subtitle file export</li></ul><a class="btn secondary" href="#try">Get started</a></div>
+<div class="card featured"><span class="eyebrow">PROPOSED POPULAR PLAN</span><h3>Creator Pro</h3><div class="price">₹199 <small>/ month</small></div><p class="lead">For regular creators.</p><ul class="list"><li>Higher monthly minutes</li><li>Premium design templates</li><li>Translation and advanced styling</li><li>MP4 export when available</li></ul><a class="btn" href="#try">Coming later</a></div>
+<div class="card"><h3>Studio</h3><div class="price">₹499 <small>/ month</small></div><p class="lead">For editors and teams.</p><ul class="list"><li>Higher usage allowance</li><li>Professional editing controls</li><li>More export options</li><li>Team features planned</li></ul><a class="btn secondary" href="#try">Coming later</a></div>
+</div></section>
+<section class="section wrap faq" id="faq"><h2>Frequently asked questions</h2>
+<details><summary>Does CaptionTree generate subtitles right now?</summary><p>Not yet. This first website version is the product front end. Speech transcription, translation and video export need to be connected and tested before launch.</p></details>
+<details><summary>Can I use Hinglish?</summary><p>Hinglish (Hindi written in Roman letters, with natural English mixing) is part of the planned language workflow. Quality will be tested with real recordings.</p></details>
+<details><summary>Will there be 100+ templates?</summary><p>That is the target. We will build and test the first collection, then expand it with more styles and monthly additions.</p></details>
+<details><summary>Can I edit the website later?</summary><p>Yes. Website content and code can be updated through the project repository. A secure admin dashboard can later manage settings and template collections.</p></details>
+<details><summary>Are the displayed prices final?</summary><p>No. They are draft prices for planning. Final pricing depends on processing, storage and payment costs.</p></details>
+</section>
 </main>
-<footer>CaptionAI © 2026 | Made for Creators ❤️</footer>
-
+<footer class="footer"><div class="wrap footin"><span><b>CaptionTree</b> © 2026 · Your Video. Your Language. Your Captions.</span><span>Features marked as planned are not yet available.</span></div></footer>
 <script>
-let mode="text";
-
-function setMode(value,button){
- mode=value;
- document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
- button.classList.add('active');
- ['text','image','video'].forEach(m=>{
-  document.getElementById(m+'Mode').hidden=m!==value;
- });
- document.getElementById('filePreview').innerHTML='';
- document.getElementById('result').style.display='none';
-}
-
-document.getElementById('imageFile').onchange=function(){
- const f=this.files[0];
- if(!f)return;
- if(!f.type.startsWith('image/'))return alert('Please select an image.');
- const url=URL.createObjectURL(f);
- document.getElementById('filePreview').innerHTML=
- '<img id="preview" src="'+url+'" alt="Image preview">';
-};
-
-document.getElementById('videoFile').onchange=function(){
- const f=this.files[0];
- if(!f)return;
- if(!f.type.startsWith('video/'))return alert('Please select a video.');
- const url=URL.createObjectURL(f);
- const v=document.createElement('video');
- v.src=url;
- v.controls=true;
- v.id='preview';
- v.onloadedmetadata=()=>{
-  if(v.duration>60){
-   alert('Video must be 60 seconds or shorter.');
-   this.value='';
-   document.getElementById('filePreview').innerHTML='';
-  }
- };
- document.getElementById('filePreview').replaceChildren(v);
-};
-
-function generate(){
- const result=document.getElementById('result');
- const desc=document.getElementById('description').value.trim();
- if(mode==='text'&&!desc)return alert('Please describe your content.');
- if(mode==='image'&&!document.getElementById('imageFile').files.length)return alert('Upload an image first.');
- if(mode==='video'&&!document.getElementById('videoFile').files.length)return alert('Upload a video first.');
-
- result.style.display='block';
- result.textContent=
- 'Your upload is ready! 🎉\n\n' +
- 'AI caption generation will be connected in the next development step.\n\n' +
- 'Language: '+document.getElementById('language').value+
- '\nPlatform: '+document.getElementById('platform').value+
- '\nStyle: '+document.getElementById('style').value;
-}
+const input=document.getElementById('videoFile'),status=document.getElementById('uploadStatus');
+input.addEventListener('change',()=>{const f=input.files&&input.files[0];if(!f){status.textContent='No video selected.';return;}if(!f.type.startsWith('video/')){status.textContent='Please choose a video file.';input.value='';return;}status.textContent='Selected: '+f.name+' · Preview only — transcription is not connected yet.';});
 </script>
 </body>
 </html>
