@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CaptionAI - Smart Caption Generator</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f7fb;color:#202033;font-family:Arial,sans-serif}
+header{background:#fff;padding:20px;text-align:center;border-bottom:1px solid #eee}
+.logo{font-size:27px;font-weight:800;color:#6555df}
+header p{color:#777;font-size:14px}
+main{max-width:650px;margin:25px auto;padding:15px}
+.card{background:white;padding:22px;border-radius:18px;box-shadow:0 5px 25px #2020330c}
+h2{margin-top:0}
+.tabs{display:flex;gap:8px;margin-bottom:20px}
+button,.tab{border:0;border-radius:10px;padding:12px;cursor:pointer;font-weight:600}
+.tab{background:#eee;flex:1}
+.tab.active{background:#6555df;color:white}
+textarea,select,input{width:100%;padding:13px;border:1px solid #ddd;border-radius:10px;font-size:15px;margin:8px 0 16px}
+textarea{height:110px;resize:vertical}
+label{font-weight:600;font-size:14px}
+.upload{display:block;border:2px dashed #aaa;border-radius:12px;padding:25px;text-align:center;margin:12px 0;color:#666}
+.upload input{display:none}
+#preview{max-width:100%;max-height:260px;display:block;margin:12px auto;border-radius:12px}
+.primary{background:#6555df;color:white;width:100%;font-size:16px;padding:15px}
+.secondary{background:#eee;color:#333}
+#result{margin-top:20px;padding:15px;background:#f5f3ff;border-radius:12px;display:none;white-space:pre-wrap;line-height:1.6}
+.small{color:#777;font-size:12px}
+footer{text-align:center;padding:25px;color:#888;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">CaptionAI ✨</div>
+ <p>Your content. Your language. Your style.</p>
+</header>
+<main>
+<div class="card">
+ <h2>Create your caption 🚀</h2>
+ <p class="small">Generate captions for all your social media platforms.</p>
+
+ <div class="tabs">
+  <button class="tab active" onclick="setMode('text',this)">Text</button>
+  <button class="tab" onclick="setMode('image',this)">Image</button>
+  <button class="tab" onclick="setMode('video',this)">Video</button>
+ </div>
+
+ <section id="textMode">
+  <label>Describe your content</label>
+  <textarea id="description" placeholder="Example: Travelling with friends in the mountains..."></textarea>
+ </section>
+
+ <section id="imageMode" hidden>
+  <label>Upload your image</label>
+  <label class="upload">📸 Choose Image
+   <input type="file" id="imageFile" accept="image/*">
+  </label>
+ </section>
+
+ <section id="videoMode" hidden>
+  <label>Upload your video (maximum 60 seconds)</label>
+  <label class="upload">🎬 Choose Video
+   <input type="file" id="videoFile" accept="video/mp4,video/webm,video/quicktime">
+  </label>
+  <p class="small">MP4, WebM or MOV. Video must be 60 seconds or shorter.</p>
+ </section>
+
+ <div id="filePreview"></div>
+
+ <label>Caption language</label>
+ <select id="language">
+  <option>Hinglish</option>
+  <option>Hindi</option>
+  <option>English</option>
+  <option>Bengali</option>
+  <option>Tamil</option>
+  <option>Telugu</option>
+  <option>Marathi</option>
+  <option>Gujarati</option>
+  <option>Punjabi</option>
+  <option>Urdu</option>
+  <option>French</option>
+  <option>Spanish</option>
+  <option>German</option>
+  <option>Arabic</option>
+  <option>Japanese</option>
+ </select>
+
+ <label>Social media platform</label>
+ <select id="platform">
+  <option>Instagram</option>
+  <option>Facebook</option>
+  <option>YouTube</option>
+  <option>YouTube Shorts</option>
+  <option>TikTok</option>
+  <option>All platforms</option>
+ </select>
+
+ <label>Caption style</label>
+ <select id="style">
+  <option>Viral and engaging</option>
+  <option>Funny</option>
+  <option>Emotional</option>
+  <option>Attitude</option>
+  <option>Professional</option>
+  <option>Simple and classy</option>
+  <option>Motivational</option>
+ </select>
+
+ <button class="primary" onclick="generate()">✨ Generate Captions</button>
+ <div id="result"></div>
+</div>
+</main>
+<footer>CaptionAI © 2026 | Made for Creators ❤️</footer>
+
+<script>
+let mode="text";
+
+function setMode(value,button){
+ mode=value;
+ document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+ button.classList.add('active');
+ ['text','image','video'].forEach(m=>{
+  document.getElementById(m+'Mode').hidden=m!==value;
+ });
+ document.getElementById('filePreview').innerHTML='';
+ document.getElementById('result').style.display='none';
+}
+
+document.getElementById('imageFile').onchange=function(){
+ const f=this.files[0];
+ if(!f)return;
+ if(!f.type.startsWith('image/'))return alert('Please select an image.');
+ const url=URL.createObjectURL(f);
+ document.getElementById('filePreview').innerHTML=
+ '<img id="preview" src="'+url+'" alt="Image preview">';
+};
+
+document.getElementById('videoFile').onchange=function(){
+ const f=this.files[0];
+ if(!f)return;
+ if(!f.type.startsWith('video/'))return alert('Please select a video.');
+ const url=URL.createObjectURL(f);
+ const v=document.createElement('video');
+ v.src=url;
+ v.controls=true;
+ v.id='preview';
+ v.onloadedmetadata=()=>{
+  if(v.duration>60){
+   alert('Video must be 60 seconds or shorter.');
+   this.value='';
+   document.getElementById('filePreview').innerHTML='';
+  }
+ };
+ document.getElementById('filePreview').replaceChildren(v);
+};
+
+function generate(){
+ const result=document.getElementById('result');
+ const desc=document.getElementById('description').value.trim();
+ if(mode==='text'&&!desc)return alert('Please describe your content.');
+ if(mode==='image'&&!document.getElementById('imageFile').files.length)return alert('Upload an image first.');
+ if(mode==='video'&&!document.getElementById('videoFile').files.length)return alert('Upload a video first.');
+
+ result.style.display='block';
+ result.textContent=
+ 'Your upload is ready! 🎉\n\n' +
+ 'AI caption generation will be connected in the next development step.\n\n' +
+ 'Language: '+document.getElementById('language').value+
+ '\nPlatform: '+document.getElementById('platform').value+
+ '\nStyle: '+document.getElementById('style').value;
+}
+</script>
+</body>
+</html>
