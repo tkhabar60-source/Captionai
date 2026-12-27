@@ -22,7 +22,7 @@
 <header class="wrap hero"><div><span class="eyebrow">MADE FOR VIDEO CREATORS</span><h1>Your Video.<br><span class="grad">Your Language.</span><br>Your Captions.</h1><p>Turn spoken words into editable subtitles. Start with Hindi, English and Hinglish, then style your captions for Reels, Shorts, vlogs, podcasts and more.</p><div class="actions"><a class="btn" href="#workspace">Start creating →</a><a class="btn secondary" href="#how">See how it works</a></div><p class="hint">First test version: short videos up to 60 seconds.</p></div><div class="mock"><div class="mocktop"><b>CAPTIONTREE STUDIO</b><span>Preview</span></div><div class="preview"><span class="play">▶</span><span class="subcap">YEH HAI MERA INDIA! ✨</span></div><div class="pills"><span class="pill">Hinglish</span><span class="pill">Viral Pop</span><span class="pill">Word highlight</span></div></div></header>
 <main>
 <section class="section wrap" id="workspace"><h2>CaptionTree Studio</h2><p class="lead">Upload a short video and generate an editable transcript. This first working test creates transcript text and downloadable subtitle files; it does not yet burn subtitles into an MP4.</p>
-<div class="card"><h3>1. Upload your video</h3><div class="uploadbox"><div class="field"><label for="video">Choose video (MOV or MP4 · up to 60 seconds)</label><input id="video" type="file" accept="video/*"><div id="fileInfo" class="hint">MOV and MP4 supported. Audio is extracted in your browser before transcription.</div></div>
+<div class="card"><h3>1. Upload your video</h3><div class="uploadbox"><div class="field"><label for="video">Choose video (up to 60 seconds)</label><input id="video" type="file" accept="video/*"><div id="fileInfo" class="hint">Audio is extracted in your browser before transcription.</div></div>
 <div class="row"><div class="field"><label for="language">Subtitle language</label><select id="language"><option value="auto">Auto-detect speech</option><option value="hi">Hindi (Devanagari)</option><option value="en">English</option><option value="hinglish">Hinglish (Roman Hindi + English)</option></select></div><div class="field"><label for="mode">Transcription style</label><select id="mode"><option value="verbatim">Verbatim</option><option value="clean">Clean punctuation</option></select></div></div><button id="generate">Generate subtitles</button><div id="status" class="status" role="status" aria-live="polite"></div><p class="hint warn">Test version. API availability, browser codec support, file-size limits and usage charges may apply. Avoid private or sensitive recordings.</p></div></div>
 <div class="card hidden" id="resultCard"><h3>2. Review and edit your transcript</h3><p class="hint">Timings are AI-estimated and should be checked before publishing.</p><div id="segments"></div><label for="transcript">Editable transcript</label><textarea id="transcript"></textarea><div class="row" style="margin-top:12px"><button id="downloadSrt">Download SRT</button><button class="secondary" id="downloadTxt">Download TXT</button></div></div>
 </section>
@@ -57,44 +57,15 @@
 <details><summary>Are these prices final?</summary><p>No. They are draft planning prices and may change after real processing costs are measured.</p></details>
 </section></main>
 <footer class="footer"><div class="wrap footin"><span><b>CaptionTree</b> © 2026 · Your Video. Your Language. Your Captions.</span><span>Planned features are labelled honestly.</span></div></footer>
-<script type="module">
-import { FFmpeg } from "https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/esm/index.js";
-import { toBlobURL } from "https://cdn.jsdelivr.net/npm/@ffmpeg/util@0.12.2/dist/esm/index.js";
-
+<script>
 const videoInput=document.getElementById('video'),statusEl=document.getElementById('status'),generateBtn=document.getElementById('generate');let currentSegments=[];
-videoInput.addEventListener('change',()=>{const f=videoInput.files[0];document.getElementById('fileInfo').textContent=f?`Selected: ${f.name} · ${(f.size/1048576).toFixed(1)} MB`:'MOV and MP4 supported. Audio is extracted in your browser before transcription.';});
-let ffmpegInstance=null;
-async function getFFmpeg(){
-  if(ffmpegInstance)return ffmpegInstance;
-  statusEl.textContent='Loading video audio processor (first use may take a little time)…';
-  const ffmpeg=new FFmpeg();
-  ffmpeg.on('log',({message})=>console.log('[CaptionTree FFmpeg]',message));
-  const coreBase='https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/umd';
-  await ffmpeg.load({
-    coreURL:await toBlobURL(`${coreBase}/ffmpeg-core.js`,'text/javascript'),
-    wasmURL:await toBlobURL(`${coreBase}/ffmpeg-core.wasm`,'application/wasm')
-  });
-  ffmpegInstance=ffmpeg;
-  return ffmpeg;
-}
-async function extract(file){
-  const ffmpeg=await getFFmpeg();
-  const ext=(file.name.split('.').pop()||'mp4').toLowerCase().replace(/[^a-z0-9]/g,'');
-  const inputName=`input.${['mov','mp4','m4v','webm','mkv'].includes(ext)?ext:'mp4'}`;
-  await ffmpeg.writeFile(inputName,new Uint8Array(await file.arrayBuffer()));
-  statusEl.textContent='Extracting audio from your video…';
-  const code=await ffmpeg.exec(['-i',inputName,'-vn','-ac','1','-ar','16000','-t','60','-c:a','pcm_s16le','audio.wav']);
-  if(code!==0)throw Error('Could not extract audio. Please try a standard MP4 or MOV video with an audio track.');
-  const audio=await ffmpeg.readFile('audio.wav');
-  await ffmpeg.deleteFile(inputName).catch(()=>{});
-  await ffmpeg.deleteFile('audio.wav').catch(()=>{});
-  if(!audio||!audio.length)throw Error('No audio track was found in this video.');
-  return new Blob([audio],{type:'audio/wav'});
-}
+videoInput.addEventListener('change',()=>{const f=videoInput.files[0];document.getElementById('fileInfo').textContent=f?`Selected: ${f.name} · ${(f.size/1048576).toFixed(1)} MB`:'Audio is extracted in your browser before transcription.';});
+function wavBlob(samples,rate){const b=new ArrayBuffer(44+samples.length*2),v=new DataView(b),w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i));};w(0,'RIFF');v.setUint32(4,36+samples.length*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,rate,true);v.setUint32(28,rate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,samples.length*2,true);let o=44;for(const x of samples){const s=Math.max(-1,Math.min(1,x));v.setInt16(o,s<0?s*32768:s*32767,true);o+=2;}return new Blob([b],{type:'audio/wav'});}
+async function extract(file){const C=window.AudioContext||window.webkitAudioContext;if(!C)throw Error('Audio decoding is not supported in this browser.');const ctx=new C();try{const a=await ctx.decodeAudioData(await file.arrayBuffer());if(a.duration>60.5)throw Error('This first test supports videos up to 60 seconds.');const rate=16000,out=new Float32Array(Math.ceil(a.duration*rate)),chs=Array.from({length:a.numberOfChannels},(_,i)=>a.getChannelData(i));for(let i=0;i<out.length;i++){let ix=Math.min(a.length-1,Math.floor(i*a.sampleRate/rate)),sum=0;for(const c of chs)sum+=c[ix]||0;out[i]=sum/chs.length;}return wavBlob(out,rate);}finally{await ctx.close();}}
 const b64=blob=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(blob);});
 const time=n=>{let ms=Math.max(0,Math.round(n*1000)),h=Math.floor(ms/3600000),m=Math.floor(ms%3600000/60000),s=Math.floor(ms%60000/1000),x=ms%1000;return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')},${String(x).padStart(3,'0')}`;};
 function show(d){currentSegments=Array.isArray(d.segments)?d.segments:[];document.getElementById('transcript').value=d.transcript||currentSegments.map(s=>s.text).join(' ');document.getElementById('segments').innerHTML=currentSegments.map(s=>`<div class="segment"><small>${time(s.start)} → ${time(s.end)}</small><div>${String(s.text).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}</div></div>`).join('');document.getElementById('resultCard').classList.remove('hidden');}
-generateBtn.onclick=async()=>{const f=videoInput.files[0];if(!f){statusEl.textContent='Please choose a video first.';return;}if(!f.type.startsWith('video/')&&!/\.(mov|mp4|m4v|webm|mkv)$/i.test(f.name)){statusEl.textContent='Please choose a MOV or MP4 video.';return;}if(f.size>150*1024*1024){statusEl.textContent='Please choose a video smaller than 150 MB for this phone-based test.';return;}generateBtn.disabled=true;try{statusEl.textContent='Preparing video processor…';const wav=await extract(f);if(wav.size>3000000)throw Error('Audio is too large for this test. Please try a shorter video.');statusEl.textContent='Preparing audio…';const audioBase64=await b64(wav);statusEl.textContent='AI is transcribing your video…';const r=await fetch('/api/transcribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({audioBase64,language:document.getElementById('language').value,mode:document.getElementById('mode').value})});const d=await r.json();if(!r.ok)throw Error(d.error||'Transcription failed.');show(d);statusEl.textContent='Transcription complete. Review the transcript and estimated timings.';document.getElementById('resultCard').scrollIntoView({behavior:'smooth'});}catch(e){statusEl.textContent='Could not transcribe: '+e.message;}finally{generateBtn.disabled=false;}};
+generateBtn.onclick=async()=>{const f=videoInput.files[0];if(!f){statusEl.textContent='Please choose a video first.';return;}if(!f.type.startsWith('video/')){statusEl.textContent='Please choose a valid video.';return;}generateBtn.disabled=true;try{statusEl.textContent='Extracting audio in your browser…';const wav=await extract(f);if(wav.size>3000000)throw Error('Audio is too large for this test. Please try a shorter video.');statusEl.textContent='Preparing audio…';const audioBase64=await b64(wav);statusEl.textContent='AI is transcribing your video…';const r=await fetch('/api/transcribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({audioBase64,language:document.getElementById('language').value,mode:document.getElementById('mode').value})});const d=await r.json();if(!r.ok)throw Error(d.error||'Transcription failed.');show(d);statusEl.textContent='Transcription complete. Review the transcript and estimated timings.';document.getElementById('resultCard').scrollIntoView({behavior:'smooth'});}catch(e){statusEl.textContent='Could not transcribe: '+e.message;}finally{generateBtn.disabled=false;}};
 document.getElementById('downloadSrt').onclick=()=>{const lines=currentSegments.map((s,i)=>`${i+1}\n${time(s.start)} --> ${time(s.end)}\n${s.text}`).join('\n\n');if(!lines){alert('No timed segments available.');return;}const a=document.createElement('a'),u=URL.createObjectURL(new Blob([lines+'\n'],{type:'text/plain;charset=utf-8'}));a.href=u;a.download='captiontree-subtitles.srt';a.click();URL.revokeObjectURL(u);};
 document.getElementById('downloadTxt').onclick=()=>{const a=document.createElement('a'),u=URL.createObjectURL(new Blob([document.getElementById('transcript').value],{type:'text/plain;charset=utf-8'}));a.href=u;a.download='captiontree-transcript.txt';a.click();URL.revokeObjectURL(u);};
 </script></body></html>
