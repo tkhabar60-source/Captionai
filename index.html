@@ -69,7 +69,7 @@ async function getFFmpeg(){
   statusEl.textContent='Downloading FFmpeg processor. Please wait...';
   const ffmpeg=new FFmpeg();
   ffmpeg.on('log',({message})=>console.log('[CaptionTree FFmpeg]',message));
-  const coreBase='https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/umd';
+  const coreBase='https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/esm';
   await ffmpeg.load({
     coreURL:await toBlobURL(`${coreBase}/ffmpeg-core.js`,'text/javascript'),
     wasmURL:await toBlobURL(`${coreBase}/ffmpeg-core.wasm`,'application/wasm')
