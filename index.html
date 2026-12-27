@@ -66,7 +66,7 @@ videoInput.addEventListener('change',()=>{const f=videoInput.files[0];document.g
 let ffmpegInstance=null;
 async function getFFmpeg(){
   if(ffmpegInstance)return ffmpegInstance;
-  statusEl.textContent='Loading video audio processor (first use may take a little time)…';
+  statusEl.textContent='Downloading FFmpeg processor. Please wait...';
   const ffmpeg=new FFmpeg();
   ffmpeg.on('log',({message})=>console.log('[CaptionTree FFmpeg]',message));
   const coreBase='https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/umd';
